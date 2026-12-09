@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --toast-bg: #ffffff;
+    --toast-color: #0f172a;
+    --toast-border: #e5e7eb;
+  }
+  .dark {
+    --toast-bg: #1e293b;
+    --toast-color: #f1f5f9;
+    --toast-border: #334155;
+  }
+
+  * { @apply border-gray-200 dark:border-dark-700; }
+
+  body {
+    @apply bg-gray-50 text-gray-900 dark:bg-dark-950 dark:text-gray-100 antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  html { @apply scroll-smooth; }
+}
+
+@layer components {
+  .card {
+    @apply bg-white dark:bg-dark-900
+           rounded-2xl shadow-card border border-gray-100 dark:border-dark-800;
+  }
+  .input-base {
+    @apply w-full px-4 py-2.5 rounded-lg
+           border border-gray-300 dark:border-dark-700
+           bg-white dark:bg-dark-800
+           text-gray-900 dark:text-gray-100
+           placeholder-gray-400 dark:placeholder-gray-500
+           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent
+           transition-all duration-200;
+  }
+  .label-base {
+    @apply block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg font-medium
+           transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed
+           focus:outline-none focus:ring-2 focus:ring-offset-2
+           dark:focus:ring-offset-dark-950;
+  }
+  .btn-primary {
+    @apply btn bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500
+           shadow-sm hover:shadow-md;
+  }
+  .btn-secondary {
+    @apply btn bg-white text-gray-700 border border-gray-300
+           hover:bg-gray-50 focus:ring-gray-400
+           dark:bg-dark-800 dark:text-gray-200 dark:border-dark-700
+           dark:hover:bg-dark-700;
+  }
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700 focus:ring-red-500;
+  }
+  .btn-ghost {
+    @apply btn text-gray-600 dark:text-gray-300
+           hover:bg-gray-100 dark:hover:bg-dark-800 focus:ring-gray-300;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+.dark ::-webkit-scrollbar-thumb { background: #334155; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+.dark ::-webkit-scrollbar-thumb:hover { background: #475569; }
+/* ═══════════════════════════════════════════════════════════════
+   ANIMATIONS AUDIT
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Entrée des logs — fade + slide */
+@keyframes auditLogIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.audit-log-in {
+  animation: auditLogIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Pulse discret pour le point live */
+@keyframes auditPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.4);
+  }
+}
+
+.audit-pulse {
+  animation: auditPulse 2s ease-in-out infinite;
+}
+
+/* Ripple au clic */
+@keyframes auditRipple {
+  from {
+    transform: scale(0);
+    opacity: 0.35;
+  }
+  to {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+.audit-ripple {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: auditRipple 0.6s ease-out forwards;
+}
+
+/* Card hover lift */
+.audit-card {
+  transition:
+    transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.28s ease,
+    border-color 0.28s ease,
+    background-color 0.28s ease;
+}
+
+.audit-card:hover {
+  transform: translateY(-2px);
+}
+
+.audit-card:active {
+  transform: translateY(0) scale(0.995);
+}
+
+/* Icon "pop" */
+@keyframes auditIconPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+.audit-icon-pop {
+  animation: auditIconPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}

@@ -1,0 +1,678 @@
+/* ═══════════════════════════════════════════════════════════════
+   DIPLOME — iTeam University – Tunisie
+   Cadre triple + Ornements + QR distinctif
+   A4 Landscape 1123 × 794 px
+   ═══════════════════════════════════════════════════════════════ */
+
+   .diploma-root {
+    width: 1123px;
+    height: 794px;
+    position: relative;
+    background: linear-gradient(180deg, #fdfbf6 0%, #f8f3e8 50%, #fdfbf6 100%);
+    font-family: 'Times New Roman', 'Georgia', serif;
+    color: #1a1a1a;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+  
+  /* ───────── Texture papier noble ───────── */
+  .diploma-root::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 15% 15%, rgba(30, 64, 175, 0.05), transparent 40%),
+      radial-gradient(circle at 85% 85%, rgba(139, 107, 26, 0.06), transparent 40%),
+      repeating-linear-gradient(
+        45deg,
+        rgba(0, 0, 0, 0.008) 0 1px,
+        transparent 1px 4px
+      );
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  /* Filigrane central (Remplacé par iTeam) */
+  .diploma-root::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ctext x='100' y='120' font-family='serif' font-size='140' fill='rgba(30,64,175,0.04)' text-anchor='middle' transform='rotate(-20 100 100)'%3EiTeam%3C/text%3E%3C/svg%3E");
+    background-size: 480px 480px;
+    background-position: center;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  /* ═══════════════ CADRE TRIPLE ═══════════════ */
+  
+  .diploma-frame-outer {
+    position: absolute;
+    inset: 16px;
+    border: 4px solid #0f2c5c;
+    border-radius: 4px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  
+  .diploma-frame-mid {
+    position: absolute;
+    inset: 24px;
+    border: 1.5px solid #c9a227;
+    border-radius: 3px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  
+  .diploma-frame-inner {
+    position: absolute;
+    inset: 30px;
+    border: 0.75px solid rgba(15, 44, 92, 0.5);
+    border-radius: 2px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  
+  /* ═══════════════ COINS ORNEMENTAUX ═══════════════ */
+  
+  .diploma-corner {
+    position: absolute;
+    width: 86px;
+    height: 86px;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .diploma-corner.tl { top: 22px; left: 22px; }
+  .diploma-corner.tr { top: 22px; right: 22px; }
+  .diploma-corner.bl { bottom: 22px; left: 22px; }
+  .diploma-corner.br { bottom: 22px; right: 22px; }
+  
+  .diploma-corner-dot {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: radial-gradient(circle, #c9a227 30%, #8b6b1a 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #fdfbf6, 0 0 0 3px #0f2c5c;
+    z-index: 4;
+    pointer-events: none;
+  }
+  .diploma-corner-dot.tl { top: 28px; left: 28px; }
+  .diploma-corner-dot.tr { top: 28px; right: 28px; }
+  .diploma-corner-dot.bl { bottom: 28px; left: 28px; }
+  .diploma-corner-dot.br { bottom: 28px; right: 28px; }
+  
+  /* ═══════════════ CONTENU ═══════════════ */
+  
+  .diploma-inner {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    height: 100%;
+    padding: 52px 78px 42px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* ═══════════════ HEADER ═══════════════ */
+  
+  .diploma-header {
+    display: grid;
+    grid-template-columns: 130px 1fr 130px;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+  
+  .diploma-logo-left,
+  .diploma-logo-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 4px;
+    width: 100%;
+    max-width: 130px;
+    max-height: 130px;
+  }
+  
+  .diploma-logo-left svg,
+  .diploma-logo-right svg {
+    width: 100%;
+    height: auto;
+    max-width: 130px;
+  }
+  
+  .diploma-header-center {
+    text-align: center;
+    padding-top: 4px;
+  }
+  
+  .diploma-rep-title {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: #0f2c5c;
+    text-transform: uppercase;
+    margin: 0 0 2px;
+  }
+  
+  .diploma-devise {
+    font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: #8b6b1a;
+    margin: 0 0 6px;
+    letter-spacing: 0.5px;
+  }
+  
+  .diploma-university {
+    font-family: 'Times New Roman', serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: #1a1a1a;
+    text-transform: uppercase;
+    margin: 0;
+  }
+  
+  .diploma-school {
+    font-family: 'Times New Roman', serif;
+    font-size: 11px;
+    color: #333;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin: 2px 0 0;
+  }
+  
+  /* ═══════════════ SÉPARATEUR ORNEMENTAL ═══════════════ */
+  
+  .diploma-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 6px auto 8px;
+    width: 55%;
+  }
+  
+  .diploma-divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #c9a227, transparent);
+  }
+  
+  .diploma-divider-diamond {
+    width: 8px;
+    height: 8px;
+    background: #c9a227;
+    transform: rotate(45deg);
+    box-shadow: 0 0 0 2px #fdfbf6, 0 0 0 3px rgba(201, 162, 39, 0.3);
+  }
+  
+  /* ═══════════════ TITRE PRINCIPAL ═══════════════ */
+  
+  .diploma-main-title {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-weight: 700;
+    font-size: 26px;
+    letter-spacing: 4px;
+    color: #0f2c5c;
+    text-transform: uppercase;
+    text-align: center;
+    text-decoration: underline;
+    text-decoration-color: #c9a227;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 6px;
+    margin: 4px 0 10px;
+  }
+  
+  /* ═══════════════ TEXTE LÉGAL ═══════════════ */
+  
+  .diploma-legal {
+    font-family: 'Times New Roman', serif;
+    font-size: 9.5px;
+    line-height: 1.5;
+    color: #2a2a2a;
+    text-align: justify;
+    margin: 0 0 10px;
+    padding: 0 8px;
+  }
+  
+  .diploma-legal .legal-highlight {
+    color: #0f2c5c;
+    font-weight: 700;
+  }
+  
+  /* ═══════════════ CONFÉRÉ À ═══════════════ */
+  
+  .diploma-conferred {
+    font-family: 'Times New Roman', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 8px 0 2px;
+    padding-left: 4px;
+  }
+  
+  /* ═══════════════ LIGNES ═══════════════ */
+  
+  .diploma-line {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 5px 0;
+    font-family: 'Times New Roman', serif;
+    font-size: 13px;
+    color: #1a1a1a;
+    line-height: 1.4;
+  }
+  
+  .diploma-line .label {
+    flex-shrink: 0;
+    font-weight: 400;
+    color: #1a1a1a;
+  }
+  
+  .diploma-line .label-italic {
+    font-style: italic;
+  }
+  
+  .diploma-line .value {
+    flex: 1;
+    border-bottom: 1px solid #1a1a1a;
+    padding: 0 6px 1px;
+    min-height: 18px;
+    font-weight: 700;
+    color: #0f2c5c;
+  }
+  
+  .diploma-line .value-blue {
+    color: #0f2c5c;
+    font-weight: 700;
+  }
+  
+  /* ⭐ NOM DE L'ÉTUDIANT — ÉLÉGANT ET LISIBLE */
+  .diploma-student-name {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: 700;
+    font-style: normal;
+    color: #0f2c5c;
+    line-height: 1.3;
+    padding: 4px 12px 6px;
+    border-bottom: 2px solid #c9a227;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 6px 0 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-shadow: 0px 1px 2px rgba(15, 44, 92, 0.15);
+  }
+  
+  /* ═══════════════ SECTION INSCRIT ═══════════════ */
+  
+  .diploma-inscrit {
+    font-family: 'Times New Roman', serif;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #1a1a1a;
+    margin: 3px 0;
+    padding-left: 4px;
+  }
+  
+  .diploma-inscrit .blue {
+    color: #0f2c5c;
+    font-weight: 700;
+  }
+  
+  .diploma-inscrit .red-bold {
+    color: #8b1a1a;
+    font-weight: 700;
+  }
+  
+  /* ═══════════════ MENTION ═══════════════ */
+  
+  .diploma-mention-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 8px 0 6px;
+    font-family: 'Times New Roman', serif;
+    font-size: 13.5px;
+    color: #1a1a1a;
+    padding-left: 4px;
+    padding-right: 220px;
+  }
+  
+  .diploma-mention-label {
+    font-style: italic;
+    font-weight: 400;
+    flex-shrink: 0;
+  }
+  
+  /* ⭐ MENTION VALUE — ÉLÉGANT ET LISIBLE */
+  .diploma-mention-value {
+    font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+    font-size: 26px;
+    font-weight: 700;
+    font-style: italic;
+    color: #8b1a1a;
+    line-height: 1.2;
+    padding: 0 12px 2px;
+    border-bottom: 1.5px solid #c9a227;
+    min-width: 180px;
+    letter-spacing: 1px;
+    text-shadow: 0px 1px 2px rgba(139, 26, 26, 0.1);
+  }
+  
+  .diploma-mention-filler {
+    flex: 1;
+    font-style: italic;
+    font-size: 12px;
+    color: #4b4b4b;
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  
+  /* ═══════════════ SIGNATURES ═══════════════ */
+  
+  .diploma-signatures {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    padding: 8px 220px 4px 24px;
+    align-items: end;
+  }
+  
+  .diploma-signature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .diploma-signature-title {
+    font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: #1a1a1a;
+    margin-bottom: 28px;
+  }
+  
+  .diploma-signature-space {
+    height: 46px;
+    width: 100%;
+    position: relative;
+  }
+  
+  .diploma-signature-name {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #0f2c5c;
+    text-transform: uppercase;
+    border-top: 1.2px solid #c9a227;
+    padding-top: 6px;
+    width: 90%;
+  }
+  
+  .diploma-signature-name .role {
+    display: block;
+    font-family: 'Times New Roman', serif;
+    font-weight: 400;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    color: #4b4b4b;
+    text-transform: none;
+    margin-top: 2px;
+  }
+  
+  .diploma-place-date {
+    font-family: 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: #1a1a1a;
+    text-align: center;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #1a1a1a;
+    padding-bottom: 3px;
+    width: 90%;
+  }
+  
+  /* ═══════════════ BANDE BAS ═══════════════ */
+  
+  .diploma-bottom-band {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(90deg, #0f2c5c 0%, #1a3d7c 50%, #0f2c5c 100%);
+    color: #fff;
+    padding: 6px 20px;
+    font-family: 'Times New Roman', serif;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    text-align: center;
+    text-transform: uppercase;
+    z-index: 6;
+    border-top: 2px solid #c9a227;
+  }
+  
+  /* ═══════════════ BANDEAU REVOKED ═══════════════ */
+  
+  .diploma-revoked-banner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-18deg);
+    font-family: 'Cinzel', serif;
+    font-size: 68px;
+    font-weight: 700;
+    color: rgba(139, 26, 26, 0.35);
+    letter-spacing: 14px;
+    text-transform: uppercase;
+    border: 6px solid rgba(139, 26, 26, 0.35);
+    padding: 8px 40px;
+    z-index: 20;
+    pointer-events: none;
+    user-select: none;
+    border-radius: 4px;
+  }
+  
+  /* ═══════════════════════════════════════════════════════════════
+     LOGO CIRCULAIRE (uploaded image)
+     ═══════════════════════════════════════════════════════════════ */
+  
+  .diploma-logo-circle {
+    position: relative;
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fdfbf6 0%, #ffffff 100%);
+    border: 2.5px solid #0f2c5c;
+    padding: 4px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow:
+      0 4px 12px -4px rgba(15, 44, 92, 0.25),
+      inset 0 0 0 1px rgba(201, 162, 39, 0.4);
+  }
+  
+  .diploma-logo-circle::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    border: 1px dashed rgba(201, 162, 39, 0.55);
+    pointer-events: none;
+    z-index: 2;
+  }
+  
+  .diploma-logo-circle::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #c9a227, #8b6b1a);
+    box-shadow: 0 0 0 2px #fdfbf6;
+    z-index: 3;
+  }
+  
+  .diploma-logo-circle-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    background: #ffffff;
+    padding: 2px;
+    box-sizing: border-box;
+  }
+  
+  /* ═══════════════════════════════════════════════════════════════
+     MODÈLES — Variations de couleurs
+     (Le QR Code est géré en inline style dans le JSX)
+     ═══════════════════════════════════════════════════════════════ */
+  
+  /* ─── Classique (défaut) — navy + gold ─── */
+  .diploma-template-classique {
+    /* Utilise les couleurs par défaut */
+  }
+  
+  /* ─── Moderne — slate + bleu ─── */
+  .diploma-template-moderne .diploma-frame-outer { border-color: #0f172a; }
+  .diploma-template-moderne .diploma-frame-mid { border-color: #3b82f6; }
+  .diploma-template-moderne .diploma-frame-inner { border-color: rgba(15, 23, 42, 0.5); }
+  .diploma-template-moderne .diploma-rep-title { color: #0f172a; }
+  .diploma-template-moderne .diploma-devise { color: #3b82f6; }
+  .diploma-template-moderne .diploma-main-title {
+    color: #0f172a;
+    text-decoration-color: #3b82f6;
+  }
+  .diploma-template-moderne .diploma-student-name {
+    color: #0f172a;
+    border-bottom-color: #3b82f6;
+    text-shadow: 0px 1px 2px rgba(15, 23, 42, 0.15);
+  }
+  .diploma-template-moderne .diploma-divider-line {
+    background: linear-gradient(to right, transparent, #3b82f6, transparent);
+  }
+  .diploma-template-moderne .diploma-divider-diamond { background: #3b82f6; }
+  .diploma-template-moderne .diploma-signature-name {
+    color: #0f172a;
+    border-top-color: #3b82f6;
+  }
+  .diploma-template-moderne .diploma-bottom-band {
+    background: linear-gradient(90deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+    border-top-color: #3b82f6;
+  }
+  .diploma-template-moderne .diploma-logo-circle { border-color: #0f172a; }
+  .diploma-template-moderne .diploma-logo-circle::before {
+    border-color: rgba(59, 130, 246, 0.55);
+  }
+  .diploma-template-moderne .diploma-logo-circle::after {
+    background: linear-gradient(135deg, #3b82f6, #1e40af);
+  }
+  .diploma-template-moderne .diploma-corner { color: #3b82f6; }
+  .diploma-template-moderne .diploma-corner-dot {
+    background: radial-gradient(circle, #3b82f6 30%, #1e40af 100%);
+  }
+  .diploma-template-moderne .diploma-inscrit .blue { color: #0f172a; }
+  .diploma-template-moderne .diploma-line .value-blue { color: #0f172a; }
+  
+  /* ─── Émeraude — vert ─── */
+  .diploma-template-emeraude .diploma-frame-outer { border-color: #065f46; }
+  .diploma-template-emeraude .diploma-frame-mid { border-color: #10b981; }
+  .diploma-template-emeraude .diploma-frame-inner { border-color: rgba(6, 95, 70, 0.5); }
+  .diploma-template-emeraude .diploma-rep-title { color: #065f46; }
+  .diploma-template-emeraude .diploma-devise { color: #10b981; }
+  .diploma-template-emeraude .diploma-main-title {
+    color: #065f46;
+    text-decoration-color: #10b981;
+  }
+  .diploma-template-emeraude .diploma-student-name {
+    color: #065f46;
+    border-bottom-color: #10b981;
+    text-shadow: 0px 1px 2px rgba(6, 95, 70, 0.15);
+  }
+  .diploma-template-emeraude .diploma-divider-line {
+    background: linear-gradient(to right, transparent, #10b981, transparent);
+  }
+  .diploma-template-emeraude .diploma-divider-diamond { background: #10b981; }
+  .diploma-template-emeraude .diploma-signature-name {
+    color: #065f46;
+    border-top-color: #10b981;
+  }
+  .diploma-template-emeraude .diploma-bottom-band {
+    background: linear-gradient(90deg, #065f46 0%, #047857 50%, #065f46 100%);
+    border-top-color: #10b981;
+  }
+  .diploma-template-emeraude .diploma-logo-circle { border-color: #065f46; }
+  .diploma-template-emeraude .diploma-logo-circle::before {
+    border-color: rgba(16, 185, 129, 0.55);
+  }
+  .diploma-template-emeraude .diploma-logo-circle::after {
+    background: linear-gradient(135deg, #10b981, #047857);
+  }
+  .diploma-template-emeraude .diploma-corner { color: #10b981; }
+  .diploma-template-emeraude .diploma-corner-dot {
+    background: radial-gradient(circle, #10b981 30%, #047857 100%);
+  }
+  .diploma-template-emeraude .diploma-inscrit .blue { color: #065f46; }
+  .diploma-template-emeraude .diploma-line .value-blue { color: #065f46; }
+  
+  /* ─── Bordeaux — rouge ─── */
+  .diploma-template-bordeaux .diploma-frame-outer { border-color: #7f1d1d; }
+  .diploma-template-bordeaux .diploma-frame-mid { border-color: #f59e0b; }
+  .diploma-template-bordeaux .diploma-frame-inner { border-color: rgba(127, 29, 29, 0.5); }
+  .diploma-template-bordeaux .diploma-rep-title { color: #7f1d1d; }
+  .diploma-template-bordeaux .diploma-devise { color: #f59e0b; }
+  .diploma-template-bordeaux .diploma-main-title {
+    color: #7f1d1d;
+    text-decoration-color: #f59e0b;
+  }
+  .diploma-template-bordeaux .diploma-student-name {
+    color: #7f1d1d;
+    border-bottom-color: #f59e0b;
+    text-shadow: 0px 1px 2px rgba(127, 29, 29, 0.15);
+  }
+  .diploma-template-bordeaux .diploma-divider-line {
+    background: linear-gradient(to right, transparent, #f59e0b, transparent);
+  }
+  .diploma-template-bordeaux .diploma-divider-diamond { background: #f59e0b; }
+  .diploma-template-bordeaux .diploma-signature-name {
+    color: #7f1d1d;
+    border-top-color: #f59e0b;
+  }
+  .diploma-template-bordeaux .diploma-bottom-band {
+    background: linear-gradient(90deg, #7f1d1d 0%, #991b1b 50%, #7f1d1d 100%);
+    border-top-color: #f59e0b;
+  }
+  .diploma-template-bordeaux .diploma-logo-circle { border-color: #7f1d1d; }
+  .diploma-template-bordeaux .diploma-logo-circle::before {
+    border-color: rgba(245, 158, 11, 0.55);
+  }
+  .diploma-template-bordeaux .diploma-logo-circle::after {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+  }
+  .diploma-template-bordeaux .diploma-corner { color: #f59e0b; }
+  .diploma-template-bordeaux .diploma-corner-dot {
+    background: radial-gradient(circle, #f59e0b 30%, #d97706 100%);
+  }
+  .diploma-template-bordeaux .diploma-inscrit .blue { color: #7f1d1d; }
+  .diploma-template-bordeaux .diploma-line .value-blue { color: #7f1d1d; }
